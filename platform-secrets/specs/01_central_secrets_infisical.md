@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Status** | `Draft (Pending Approval)` |
 | **Owner** | Xavier Ruiz |
-| **Component** | `.github/workflows/sdd-pr-review.yml` · Infisical Cloud · config-as-code in `platform-secrets-infisical` |
+| **Component** | `.github/workflows/sdd-pr-review.yml` · Infisical Cloud · config-as-code in `platform-secrets` |
 | **Archetype / Tier** | Infrastructure & GitOps Contract · Full Spec (`11 TCs`) |
 | **Depends On** | [Reviewer Spec 01: `01_sdd_pr_reviewer.md`](https://github.com/x-ruiz/playground-ai-engineering/blob/main/agents/sdd-pr-reviewer/specs/01_sdd_pr_reviewer.md) · [Reviewer Spec 02: `02_repo_onboarding.md`](https://github.com/x-ruiz/playground-ai-engineering/blob/main/agents/sdd-pr-reviewer/specs/02_repo_onboarding.md) |
 
@@ -35,7 +35,7 @@ flowchart LR
         Store[("Project sdd-pr-reviewer\nenv prod · read-only path")]
     end
 
-    IaC(["platform-secrets-infisical\nOpenTofu · no values"])
+    IaC(["platform-secrets\nOpenTofu · no values"])
 
     CallerWF ==>|"uses @main / tag"| OIDC
     OIDC ==>|"JWT"| Identity
@@ -66,7 +66,7 @@ flowchart LR
 - **Keyless OIDC trust:** GitHub signs a per-job token naming the repository owner and the exact reusable workflow, so no bootstrap credential is stored in any caller.
 - **Trust the workflow, not the repo list:** Binding to the owner ID plus the reviewer workflow ref lets every current and future `x-ruiz` repository work without infrastructure changes, while other workflows in those repos get nothing.
 - **Refs, not SHAs:** Only `refs/heads/main` and release tags are trusted, because a raw commit SHA can resolve to a commit that exists only in a fork.
-- **Config-as-code without values:** `platform-secrets-infisical` declares the identity, project, and access policy; secret values are set out-of-band and never enter code or state.
+- **Config-as-code without values:** `platform-secrets` declares the identity, project, and access policy; secret values are set out-of-band and never enter code or state.
 
 ### Done Looks Like
 - A caller workflow with no secrets and `id-token: write` receives a review on a labeled PR.
@@ -80,7 +80,7 @@ flowchart LR
 - Infisical project, environment, secret path, machine identity, and OIDC auth contract.
 - Reusable workflow login and secret fetch with per-repo secrets as a migration fallback.
 - Caller workflow template change (`id-token: write`, no `secrets:` block) and Reviewer Spec 02's secrets step retirement.
-- `platform-secrets-infisical` as the home of the Infisical configuration.
+- `platform-secrets` as the home of the Infisical configuration.
 
 ### Out of Scope (Non-Goals)
 - Self-hosting Infisical (deferred; the contract is unchanged if hosting moves).
@@ -113,7 +113,7 @@ flowchart LR
 
 | ID | What | Why | How |
 | :--- | :--- | :--- | :--- |
-| `REQ-09` | Config-as-code | Access policy is reviewable and reproducible | `platform-secrets-infisical` declares §4.2 resources with no values |
+| `REQ-09` | Config-as-code | Access policy is reviewable and reproducible | `platform-secrets` declares §4.2 resources with no values |
 | `REQ-10` | Onboarding without secrets | New repos need only the label and workflow | Reviewer Spec 02 template gains `id-token: write`; its `secrets` step defaults to `skip` |
 
 ---
@@ -128,7 +128,7 @@ flowchart LR
 | `SDD_REVIEWER_APP_ID` | App token minting | Changes only if the App is recreated |
 | `SDD_REVIEWER_APP_PRIVATE_KEY` | App token minting | Generate new key in GitHub, update Infisical, revoke old |
 
-### 4.2 Resources Declared in `platform-secrets-infisical`
+### 4.2 Resources Declared in `platform-secrets`
 
 | Resource | Setting | Value |
 | :--- | :--- | :--- |
@@ -182,7 +182,7 @@ jobs:
 - **Zero Caller Secrets:** A caller using the default inputs passes no secrets and stores none.
 - **Workflow-Scoped Trust:** No job outside the reviewer workflow at a trusted ref can obtain an Infisical token.
 - **Read-Only Identity:** The identity cannot create, update, or delete any secret or read outside §4.1.
-- **No Values in Code or State:** `platform-secrets-infisical` code, plans, and state contain no secret values.
+- **No Values in Code or State:** `platform-secrets` code, plans, and state contain no secret values.
 - **Masked Before Use:** Every fetched value is masked before any later step runs.
 
 ### Failure Modes
@@ -210,5 +210,5 @@ jobs:
 | `TC-007` (`REQ-06`) | `infisical_identity_id` empty with per-repo secrets | Review runs as in Reviewer Spec 01 |
 | `TC-008` (`REQ-07`) | Job log inspection | No secret value appears unmasked |
 | `TC-009` (`REQ-01`) | Gemini key rotated in Infisical only | Next run succeeds with no caller change |
-| `TC-010` (`REQ-09`) | `platform-secrets-infisical` plan and state inspection | Contains identity, project, and policy, but no values |
+| `TC-010` (`REQ-09`) | `platform-secrets` plan and state inspection | Contains identity, project, and policy, but no values |
 | `TC-011` (`REQ-10`) | `sdd-pr-review onboard --repo <new> --apply` | PR template includes `id-token: write`; `secrets` step is `skip` |

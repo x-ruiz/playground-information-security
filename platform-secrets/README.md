@@ -1,6 +1,6 @@
-# platform-secrets-infisical
+# platform-secrets
 
-Central secrets management for `x-ruiz` automation on **Infisical**, using **keyless GitHub Actions OIDC** trust.
+Central secrets platform for `x-ruiz` automation, **backed by Infisical**, using **keyless GitHub Actions OIDC** trust.
 
 Personal GitHub accounts have no organization-level secret store, so every repository that runs shared automation (starting with the SDD PR reviewer) would otherwise need its own copy of each credential. This project holds those secrets once in Infisical and declares the access model as code. Reusable workflows exchange their per-job GitHub OIDC token for a short-lived, read-only Infisical token, so caller repositories store nothing.
 
@@ -10,7 +10,7 @@ Personal GitHub accounts have no organization-level secret store, so every repos
 | :--- | :--- |
 | Spec | [Spec 01: Central Reviewer Secrets via Infisical OIDC](./specs/01_central_secrets_infisical.md), `Draft (Pending Approval)` |
 | Implementation | Not started (no development before the spec is approved) |
-| Graduation target | `x-ruiz/platform-secrets-infisical` |
+| Graduation target | `x-ruiz/platform-secrets` |
 
 ## Scope at a Glance
 
@@ -21,7 +21,7 @@ Personal GitHub accounts have no organization-level secret store, so every repos
 ## Layout
 
 ```text
-platform-secrets-infisical/
+platform-secrets/
 ├── README.md
 └── specs/
     └── 01_central_secrets_infisical.md

@@ -10,8 +10,8 @@ Projects are grouped by the same focus areas used to tag notes in the Informatio
 
 | Focus Area | Projects |
 | :--- | :--- |
-| Encryption & Secrets Management | [`platform-secrets-infisical`](./platform-secrets-infisical/README.md) |
-| Authentication & Authorization | [`platform-secrets-infisical`](./platform-secrets-infisical/README.md) (keyless GitHub OIDC trust) |
+| Encryption & Secrets Management | [`platform-secrets`](./platform-secrets/README.md) |
+| Authentication & Authorization | [`platform-secrets`](./platform-secrets/README.md) (keyless GitHub OIDC trust) |
 | Secure Coding & Vulnerability Mitigation | — |
 | Threat Modeling & Penetration Testing | — |
 | Compliance & Auditing | — |
@@ -20,17 +20,17 @@ Projects are grouped by the same focus areas used to tag notes in the Informatio
 
 ```text
 playground-information-security/
-├── platform-secrets-infisical/        # Central secrets via Infisical + keyless GitHub OIDC (config-as-code)
+├── platform-secrets/                  # Central secrets platform (backed by Infisical) + keyless GitHub OIDC
 │   ├── README.md
-│   └── specs/                         # Spec 01 (central reviewer secrets via Infisical OIDC)
+│   └── specs/                        # Spec 01 (central reviewer secrets via Infisical OIDC)
 └── README.md
 ```
 
 ## Projects
 
-| Project | Platform | Stack | Docs | Description |
+| Project | Backed By | Stack | Docs | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| [platform-secrets-infisical](./platform-secrets-infisical/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform-secrets-infisical/specs/01_central_secrets_infisical.md) | Central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
+| [platform-secrets](./platform-secrets/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform-secrets/specs/01_central_secrets_infisical.md) | Central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
 
 ## Graduated Projects
 
@@ -46,4 +46,4 @@ Each project directory is strictly self-contained (zero cross-project relative i
 
 | Date | Change | Scope / Details |
 | :--- | :--- | :--- |
-| `2026-11-29` | **Create playground** | New Information Security incubator. Added `platform-secrets-infisical` with its Spec 01 draft, moved from `x-ruiz/playground-ai-engineering` PR #17 (formerly `sdd-pr-reviewer` Spec 03). |
+| `2026-11-29` | **Create playground** | New Information Security incubator. Added `platform-secrets` (backed by Infisical) with its Spec 01 draft, moved from `x-ruiz/playground-ai-engineering` PR #17 (formerly `sdd-pr-reviewer` Spec 03). |
