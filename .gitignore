@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Secrets must never be committed: values live only in Infisical
+.env
+.env.*
+*.pem
+*.key
+.infisical.json
+
+# OpenTofu / Terraform working directories & state (never commit state!)
+**/.terraform/
+**/.tofu/
+**/.terragrunt-cache/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
