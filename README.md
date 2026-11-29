@@ -20,7 +20,7 @@ Projects are grouped by the same focus areas used to tag notes in the Informatio
 
 ```text
 playground-information-security/
-├── platform-secret-manager/          # SMP: Secret Manager Platform (backed by Infisical) + keyless GitHub OIDC
+├── platform-secret-manager/          # SMP: Secret Management Platform (backed by Infisical) + keyless GitHub OIDC
 │   ├── README.md
 │   └── specs/                        # Spec 01 (secrets store & GitHub OIDC trust)
 └── README.md
@@ -30,7 +30,7 @@ playground-information-security/
 
 | Project | Backed By | Stack | Docs | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| [platform-secret-manager](./platform-secret-manager/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform-secret-manager/specs/01_secrets_store_and_oidc_trust.md) | **SMP (Secret Manager Platform):** central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
+| [platform-secret-manager](./platform-secret-manager/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform-secret-manager/specs/01_secrets_store_and_oidc_trust.md) | **SMP (Secret Management Platform):** central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
 
 ## Graduated Projects
 

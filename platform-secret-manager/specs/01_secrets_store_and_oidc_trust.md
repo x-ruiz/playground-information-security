@@ -13,7 +13,7 @@
 ## 1. Overview & Design
 
 ### TL;DR
-Personal GitHub accounts have no shared secret store, so every repository that runs shared automation (starting with the SDD PR reviewer) needs its own copy of each credential. The **Secret Manager Platform (SMP)** stores each secret once in **Infisical** and lets trusted GitHub Actions workflows log in with **GitHub's per-job OIDC token** for short-lived, read-only access. This spec covers the platform side only: the store, the trust rules, the config-as-code, and the contract consumers build against. How each consumer's workflow uses it lives in that consumer's own spec.
+Personal GitHub accounts have no shared secret store, so every repository that runs shared automation (starting with the SDD PR reviewer) needs its own copy of each credential. The **Secret Management Platform (SMP)** stores each secret once in **Infisical** and lets trusted GitHub Actions workflows log in with **GitHub's per-job OIDC token** for short-lived, read-only access. This spec covers the platform side only: the store, the trust rules, the config-as-code, and the contract consumers build against. How each consumer's workflow uses it lives in that consumer's own spec.
 
 ### Mental Model (Read This First)
 - **The constraint:** A workflow can only use secrets stored in the repository that runs it. A reusable workflow called from another repo runs as that repo, and personal accounts have no shared secret store.

@@ -1,6 +1,6 @@
 # platform-secret-manager (SMP)
 
-The **Secret Manager Platform (SMP)** is the central secrets platform for `x-ruiz` automation, **backed by Infisical**, using **keyless GitHub Actions OIDC** trust.
+The **Secret Management Platform (SMP)** is the central secrets platform for `x-ruiz` automation, **backed by Infisical**, using **keyless GitHub Actions OIDC** trust.
 
 Personal GitHub accounts have no organization-level secret store, so every repository that runs shared automation (starting with the SDD PR reviewer) would otherwise need its own copy of each credential. This project holds those secrets once in Infisical and declares the access model as code. Reusable workflows exchange their per-job GitHub OIDC token for a short-lived, read-only Infisical token, so caller repositories store nothing.
 
