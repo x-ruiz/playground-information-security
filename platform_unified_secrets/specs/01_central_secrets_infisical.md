@@ -15,6 +15,12 @@
 ### TL;DR
 Every repository that runs the SDD reviewer must hold its own copy of the Gemini key and the reviewer App's private key, because personal GitHub accounts have no shared secret store. This spec moves those secrets into **Infisical** and lets the reusable reviewer workflow log in with **GitHub's OIDC token**, so caller repositories hold zero secrets, rotation happens in one place, and onboarding (Reviewer Spec 02) stops copying credentials.
 
+### Mental Model (Read This First)
+- **The constraint:** A workflow can only use secrets stored in the repository that runs it. A reusable workflow called from another repo runs as that repo, and personal accounts have no shared secret store.
+- **Today (interim):** So every consuming repo gets its own copy of each secret: Reviewer Spec 02 `onboard` for the reviewer, `github_actions_secret` in `platform_gcp_org_bootstrap` for the CI App key. That's N copies to track, rotate, and audit.
+- **USP:** Secrets live once in Infisical. A workflow proves *who it is* with GitHub's per-job OIDC token, and Infisical hands back short-lived, read-only access only if the token says "an `x-ruiz` repo running the trusted workflow".
+- **One rule to remember:** Repos hold no secrets; trust is granted to *workflows*, and the secret values exist in exactly one place.
+
 ### Architecture
 
 ```mermaid
@@ -67,6 +73,15 @@ flowchart LR
 - **Trust the workflow, not the repo list:** Binding to the owner ID plus the reviewer workflow ref lets every current and future `x-ruiz` repository work without infrastructure changes, while other workflows in those repos get nothing.
 - **Refs, not SHAs:** Only `refs/heads/main` and release tags are trusted, because a raw commit SHA can resolve to a commit that exists only in a fork.
 - **Config-as-code without values:** `platform_unified_secrets` declares the identity, project, and access policy; secret values are set out-of-band and never enter code or state.
+
+### Alternatives Considered
+
+| Option | Why Not (as the long-term answer) |
+| :--- | :--- |
+| Per-repo copies (Reviewer Spec 02 `onboard`, bootstrap `github_actions_secret`) | Kept as the **interim** path. Copies multiply with every repo (plus one in tofu state), and the design gets hard to keep track of. |
+| GitHub organization secrets | Requires moving repos into an org (URL changes); still repo-list based. |
+| Central polling workflow holding the secrets | Callers need nothing, but cron latency (≥5 min, often delayed) and no native per-PR check. |
+| GCP Secret Manager via existing WIF | Quickest to wire, but deepens GCP lock-in for non-GCP automation. |
 
 ### Done Looks Like
 - A caller workflow with no secrets and `id-token: write` receives a review on a labeled PR.
