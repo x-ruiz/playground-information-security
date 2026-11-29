@@ -1,10 +1,10 @@
-# Spec 01: USP Secrets Store & GitHub OIDC Trust
+# Spec 01: SMP Secrets Store & GitHub OIDC Trust
 
 | Field | Value |
 | :--- | :--- |
 | **Status** | `Draft (Pending Approval)` |
 | **Owner** | Xavier Ruiz |
-| **Component** | `platform-unified-secrets` (OpenTofu, Infisical provider) · Infisical Cloud |
+| **Component** | `platform-secret-manager` (OpenTofu, Infisical provider) · Infisical Cloud |
 | **Archetype / Tier** | Infrastructure & GitOps Contract · Full Spec (`8 TCs`) |
 | **Consumers** | [Reviewer Spec 03: Zero-Secret Callers](https://github.com/x-ruiz/playground-ai-engineering/blob/main/agents/sdd-pr-reviewer/specs/03_zero_secret_callers.md) (first consumer) |
 
@@ -13,12 +13,12 @@
 ## 1. Overview & Design
 
 ### TL;DR
-Personal GitHub accounts have no shared secret store, so every repository that runs shared automation (starting with the SDD PR reviewer) needs its own copy of each credential. The **Unified Secrets Platform (USP)** stores each secret once in **Infisical** and lets trusted GitHub Actions workflows log in with **GitHub's per-job OIDC token** for short-lived, read-only access. This spec covers the platform side only: the store, the trust rules, the config-as-code, and the contract consumers build against. How each consumer's workflow uses it lives in that consumer's own spec.
+Personal GitHub accounts have no shared secret store, so every repository that runs shared automation (starting with the SDD PR reviewer) needs its own copy of each credential. The **Secret Manager Platform (SMP)** stores each secret once in **Infisical** and lets trusted GitHub Actions workflows log in with **GitHub's per-job OIDC token** for short-lived, read-only access. This spec covers the platform side only: the store, the trust rules, the config-as-code, and the contract consumers build against. How each consumer's workflow uses it lives in that consumer's own spec.
 
 ### Mental Model (Read This First)
 - **The constraint:** A workflow can only use secrets stored in the repository that runs it. A reusable workflow called from another repo runs as that repo, and personal accounts have no shared secret store.
 - **Today (interim):** So every consuming repo gets its own copy of each secret: Reviewer Spec 02 `onboard` for the reviewer, `github_actions_secret` in `platform_gcp_org_bootstrap` for the CI App key. That's N copies to track, rotate, and audit.
-- **USP:** Secrets live once in Infisical. A workflow proves *who it is* with GitHub's per-job OIDC token, and Infisical hands back short-lived, read-only access only if the token says "an `x-ruiz` repo running this consumer's trusted workflow".
+- **SMP:** Secrets live once in Infisical. A workflow proves *who it is* with GitHub's per-job OIDC token, and Infisical hands back short-lived, read-only access only if the token says "an `x-ruiz` repo running this consumer's trusted workflow".
 - **One rule to remember:** Repos hold no secrets; trust is granted to *workflows*, and the secret values exist in exactly one place.
 
 ### Architecture
@@ -31,12 +31,12 @@ flowchart LR
         Fetch["Login + fetch\nconsumer's own spec"]
     end
 
-    subgraph USP["2. USP on Infisical Cloud"]
+    subgraph SMP["2. SMP on Infisical Cloud"]
         Identity["Machine identity per consumer\nOIDC auth · bound claims"]
         Store[("Project per consumer\nenv prod · read-only")]
     end
 
-    IaC(["platform-unified-secrets\nOpenTofu · no values"])
+    IaC(["platform-secret-manager\nOpenTofu · no values"])
     Operator(["Operator\nsets values out-of-band"])
 
     OIDC ==>|"JWT"| Identity
@@ -58,7 +58,7 @@ flowchart LR
     class IaC,Operator external
 
     style Consumer fill:#18181B,stroke:#52525B,stroke-width:1.25px,stroke-dasharray:5 4,color:#A1A1AA
-    style USP fill:#16141F,stroke:#6D28D9,stroke-width:1.25px,stroke-dasharray:4 3,color:#C4B5FD
+    style SMP fill:#16141F,stroke:#6D28D9,stroke-width:1.25px,stroke-dasharray:4 3,color:#C4B5FD
 ```
 
 ### Key Design Decisions
@@ -87,7 +87,7 @@ flowchart LR
 ## 2. Scope
 
 ### In Scope
-- OpenTofu root module in `platform-unified-secrets` managing Infisical projects, environments, machine identities, OIDC auth, and read-only memberships.
+- OpenTofu root module in `platform-secret-manager` managing Infisical projects, environments, machine identities, OIDC auth, and read-only memberships.
 - A consumer registry (§4.1) with `sdd-pr-reviewer` as the first entry.
 - Published consumer contract outputs (§4.4) and an operator runbook for setting and rotating values.
 

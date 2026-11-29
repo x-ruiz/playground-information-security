@@ -10,8 +10,8 @@ Projects are grouped by the same focus areas used to tag notes in the Informatio
 
 | Focus Area | Projects |
 | :--- | :--- |
-| Encryption & Secrets Management | [`platform-unified-secrets`](./platform-unified-secrets/README.md) |
-| Authentication & Authorization | [`platform-unified-secrets`](./platform-unified-secrets/README.md) (keyless GitHub OIDC trust) |
+| Encryption & Secrets Management | [`platform-secret-manager`](./platform-secret-manager/README.md) |
+| Authentication & Authorization | [`platform-secret-manager`](./platform-secret-manager/README.md) (keyless GitHub OIDC trust) |
 | Secure Coding & Vulnerability Mitigation | — |
 | Threat Modeling & Penetration Testing | — |
 | Compliance & Auditing | — |
@@ -20,7 +20,7 @@ Projects are grouped by the same focus areas used to tag notes in the Informatio
 
 ```text
 playground-information-security/
-├── platform-unified-secrets/          # USP: Unified Secrets Platform (backed by Infisical) + keyless GitHub OIDC
+├── platform-secret-manager/          # SMP: Secret Manager Platform (backed by Infisical) + keyless GitHub OIDC
 │   ├── README.md
 │   └── specs/                        # Spec 01 (secrets store & GitHub OIDC trust)
 └── README.md
@@ -30,7 +30,7 @@ playground-information-security/
 
 | Project | Backed By | Stack | Docs | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| [platform-unified-secrets](./platform-unified-secrets/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform-unified-secrets/specs/01_secrets_store_and_oidc_trust.md) | **USP (Unified Secrets Platform):** central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
+| [platform-secret-manager](./platform-secret-manager/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform-secret-manager/specs/01_secrets_store_and_oidc_trust.md) | **SMP (Secret Manager Platform):** central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
 
 ## Graduated Projects
 
@@ -46,4 +46,4 @@ Each project directory is strictly self-contained (zero cross-project relative i
 
 | Date | Change | Scope / Details |
 | :--- | :--- | :--- |
-| `2026-11-29` | **Create playground** | New Information Security incubator. Added `platform-unified-secrets` (backed by Infisical) with its Spec 01 draft, moved from `x-ruiz/playground-ai-engineering` PR #17 (formerly `sdd-pr-reviewer` Spec 03). |
+| `2026-11-29` | **Create playground** | New Information Security incubator. Added `platform-secret-manager` (backed by Infisical) with its Spec 01 draft, moved from `x-ruiz/playground-ai-engineering` PR #17 (formerly `sdd-pr-reviewer` Spec 03). |
