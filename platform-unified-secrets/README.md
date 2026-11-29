@@ -1,4 +1,4 @@
-# platform_unified_secrets (USP)
+# platform-unified-secrets (USP)
 
 The **Unified Secrets Platform (USP)** is the central secrets platform for `x-ruiz` automation, **backed by Infisical**, using **keyless GitHub Actions OIDC** trust.
 
@@ -11,7 +11,7 @@ Personal GitHub accounts have no organization-level secret store, so every repos
 | Spec | [Spec 01: USP Secrets Store & GitHub OIDC Trust](./specs/01_secrets_store_and_oidc_trust.md), `Draft (Pending Approval)` |
 | Implementation | Not started (no development before the spec is approved) |
 | Acronym | `USP` (prefix for future workflows and release tags, e.g. `usp-*.yml`, `usp-vX.Y.Z`) |
-| Graduation target | `x-ruiz/platform_unified_secrets` |
+| Graduation target | `x-ruiz/platform-unified-secrets` |
 
 ## Scope at a Glance
 
@@ -23,7 +23,7 @@ Personal GitHub accounts have no organization-level secret store, so every repos
 ## Layout
 
 ```text
-platform_unified_secrets/
+platform-unified-secrets/
 ├── README.md
 └── specs/
     └── 01_secrets_store_and_oidc_trust.md

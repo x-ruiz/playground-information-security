@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Status** | `Draft (Pending Approval)` |
 | **Owner** | Xavier Ruiz |
-| **Component** | `platform_unified_secrets` (OpenTofu, Infisical provider) · Infisical Cloud |
+| **Component** | `platform-unified-secrets` (OpenTofu, Infisical provider) · Infisical Cloud |
 | **Archetype / Tier** | Infrastructure & GitOps Contract · Full Spec (`8 TCs`) |
 | **Consumers** | [Reviewer Spec 03: Zero-Secret Callers](https://github.com/x-ruiz/playground-ai-engineering/blob/main/agents/sdd-pr-reviewer/specs/03_zero_secret_callers.md) (first consumer) |
 
@@ -36,7 +36,7 @@ flowchart LR
         Store[("Project per consumer\nenv prod · read-only")]
     end
 
-    IaC(["platform_unified_secrets\nOpenTofu · no values"])
+    IaC(["platform-unified-secrets\nOpenTofu · no values"])
     Operator(["Operator\nsets values out-of-band"])
 
     OIDC ==>|"JWT"| Identity
@@ -87,7 +87,7 @@ flowchart LR
 ## 2. Scope
 
 ### In Scope
-- OpenTofu root module in `platform_unified_secrets` managing Infisical projects, environments, machine identities, OIDC auth, and read-only memberships.
+- OpenTofu root module in `platform-unified-secrets` managing Infisical projects, environments, machine identities, OIDC auth, and read-only memberships.
 - A consumer registry (§4.1) with `sdd-pr-reviewer` as the first entry.
 - Published consumer contract outputs (§4.4) and an operator runbook for setting and rotating values.
 
