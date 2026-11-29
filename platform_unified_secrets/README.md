@@ -8,16 +8,17 @@ Personal GitHub accounts have no organization-level secret store, so every repos
 
 | Item | State |
 | :--- | :--- |
-| Spec | [Spec 01: Central Reviewer Secrets via Infisical OIDC](./specs/01_central_secrets_infisical.md), `Draft (Pending Approval)` |
+| Spec | [Spec 01: USP Secrets Store & GitHub OIDC Trust](./specs/01_secrets_store_and_oidc_trust.md), `Draft (Pending Approval)` |
 | Implementation | Not started (no development before the spec is approved) |
 | Acronym | `USP` (prefix for future workflows and release tags, e.g. `usp-*.yml`, `usp-vX.Y.Z`) |
 | Graduation target | `x-ruiz/platform_unified_secrets` |
 
 ## Scope at a Glance
 
-- **Infisical resources as code** (Spec 01 §4.2): project `sdd-pr-reviewer`, environment `prod`, an OIDC machine identity, and read-only project membership. No secret values ever appear in code, plans, or state.
-- **Trust binding** (Spec 01 §4.3): only jobs from repositories owned by `x-ruiz`, running the reviewer workflow at `main` or a release tag, can log in.
-- **Consumers:** the reusable `sdd-pr-review.yml` workflow in [`x-ruiz/playground-ai-engineering`](https://github.com/x-ruiz/playground-ai-engineering). Its workflow and onboarding changes are specified in Spec 01 and land in that repository.
+- **One identity and project per consumer, as code** (Spec 01 §4.1–4.2): an OIDC machine identity with read-only access to that consumer's project. No secret values ever appear in code, plans, or state.
+- **Trust binding** (Spec 01 §4.3): only jobs from repositories owned by `x-ruiz`, running a consumer's trusted workflow at `main` or a release tag, can log in.
+- **Consumer contract** (Spec 01 §4.4): per-consumer outputs (`identity_id`, `oidc_audience`, `project_slug`, `environment`, `domain`) that consumer workflows plug in.
+- **Consumers:** `sdd-pr-reviewer` first. Its workflow side is [Reviewer Spec 03: Zero-Secret Callers](https://github.com/x-ruiz/playground-ai-engineering/blob/main/agents/sdd-pr-reviewer/specs/03_zero_secret_callers.md), in its own repository.
 
 ## Layout
 
@@ -25,7 +26,7 @@ Personal GitHub accounts have no organization-level secret store, so every repos
 platform_unified_secrets/
 ├── README.md
 └── specs/
-    └── 01_central_secrets_infisical.md
+    └── 01_secrets_store_and_oidc_trust.md
 ```
 
 Implementation directories (for example the OpenTofu stack) are added only once Spec 01 is approved.

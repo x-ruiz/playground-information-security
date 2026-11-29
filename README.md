@@ -22,7 +22,7 @@ Projects are grouped by the same focus areas used to tag notes in the Informatio
 playground-information-security/
 ├── platform_unified_secrets/          # USP: Unified Secrets Platform (backed by Infisical) + keyless GitHub OIDC
 │   ├── README.md
-│   └── specs/                        # Spec 01 (central reviewer secrets via Infisical OIDC)
+│   └── specs/                        # Spec 01 (secrets store & GitHub OIDC trust)
 └── README.md
 ```
 
@@ -30,7 +30,7 @@ playground-information-security/
 
 | Project | Backed By | Stack | Docs | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| [platform_unified_secrets](./platform_unified_secrets/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform_unified_secrets/specs/01_central_secrets_infisical.md) | **USP (Unified Secrets Platform):** central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
+| [platform_unified_secrets](./platform_unified_secrets/README.md) | Infisical Cloud | OpenTofu (Infisical provider) + GitHub Actions OIDC | [Spec 01](./platform_unified_secrets/specs/01_secrets_store_and_oidc_trust.md) | **USP (Unified Secrets Platform):** central secret store for `x-ruiz` automation. Reusable workflows log in with GitHub's OIDC token, so caller repositories hold zero secrets. The first consumer is the SDD PR reviewer. |
 
 ## Graduated Projects
 
